@@ -3,11 +3,8 @@ import React from 'react';
 export default function Footer() {
   return (
     <footer className="bg-[#0B122C] text-gray-400 pt-12">
-      
-      {/* ৪ কলামের গ্রিড লেআউট */}
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-gray-800">
         
-        {/* ১ম কলাম: সংক্ষিপ্ত বর্ণনা */}
         <div>
           <h3 className="text-white font-bold mb-4 relative inline-block">
             About Us
@@ -18,7 +15,6 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* ২য় কলাম: প্ল্যাটফর্ম লিংক */}
         <div>
           <h3 className="text-white font-bold mb-4 relative inline-block">
             Links
@@ -31,7 +27,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* ৩য় কলাম: ফিচারসমূহ */}
         <div>
           <h3 className="text-white font-bold mb-4 relative inline-block">
             Features
@@ -44,7 +39,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* ৪থ কলাম: অ্যাফিলিয়েশন */}
         <div>
           <h3 className="text-white font-bold mb-4 relative inline-block">
             Affiliation
@@ -57,7 +51,6 @@ export default function Footer() {
 
       </div>
 
-      {/* বটম বার (কপিরাইট) */}
       <div className="bg-[#070B1E] py-4 text-center text-xs text-gray-500">
         &copy; {new Date().getFullYear()} <span className="text-[#FF4500]">Mentora</span>. All rights reserved.
       </div>

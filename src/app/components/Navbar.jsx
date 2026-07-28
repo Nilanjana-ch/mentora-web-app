@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { authClient } from '../../lib/auth-client';
+import Image from 'next/image';
 
 export default function Navbar() {
   const router = useRouter();
@@ -80,6 +81,8 @@ export default function Navbar() {
             </div>
 
             <Link href="/about" className="text-white transition">About Us</Link>
+            {session ? <Link href="/dashboard" className="text-white transition">Dashboard</Link> : null}
+
 
             {/* Dynamic Auth Section (Desktop) */}
             <div className="ml-2 flex items-center gap-3">
@@ -169,6 +172,7 @@ export default function Navbar() {
           </div>
 
           <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 px-3 text-white rounded-lg">About Us</Link>
+          {session ? <Link href="/dashboard" className="text-white transition">Dashboard</Link> : null}
           
           {/* Dynamic Auth Section (Mobile) */}
           <div className="pt-2 border-t border-gray-800">
