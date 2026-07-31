@@ -39,6 +39,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-6 text-sm font-medium">
             <Link href="/" className="text-white transition">Home</Link>
+            <Link href="/all-opportunities" className="block px-3 text-white rounded-lg">All Opportunities</Link>
             
             {/* Services Mega-Menu Dropdown */}
             <div className="relative" ref={servicesRef}>
@@ -163,6 +164,7 @@ export default function Navbar() {
       {isMobileMenuOpen && (
         <div className="lg:hidden bg-[#0F183D] border-t border-gray-800 px-4 pt-2 pb-6 space-y-3 transition">
           <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 px-3 text-white rounded-lg">Home</Link>
+          <Link href="/all-opportunities" className="block px-3 text-white rounded-lg">All Opportunities</Link>
           
           <div className="pl-3 border-l-2 border-[#6F2DA8] space-y-2">
             <p className="text-xs font-semibold text-gray-400 uppercase">Services</p>

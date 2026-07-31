@@ -29,7 +29,7 @@ export const auth = betterAuth({
       role: {
         type: "string",
         required: false,
-        defaultValue: "Student",
+        defaultValue: "student",
         input: true, // allows the client to set this value on sign up
       },
     },
