@@ -1,13 +1,12 @@
 "use client";
 
 import React from "react";
-import { Button } from "@heroui/react";
 import { 
   Briefcase, 
   GraduationCap, 
   Users, 
   Calendar,
-  ArrowUpRight,
+  ArrowRight,
   Plus
 } from "lucide-react";
 
@@ -15,153 +14,130 @@ export default function HomeBanner() {
   const services = [
     {
       title: "Job Circulars",
-      description: "Job issuers to computer and through one job circulars.",
+      description: "Explore verified job openings and career listings tailored for fresh graduates.",
       icon: Briefcase
     },
     {
       title: "Internships",
-      description: "Complete studes of app; internships antiliancy internation.",
+      description: "Gain real-world experience through structured internship programs across top industries.",
       icon: GraduationCap
     },
     {
       title: "Alumni Connect",
-      description: "Unlocktor community and alumni connect about our eioerienced alumni.",
+      description: "Unlock direct mentorship opportunities with our active network of experienced alumni.",
       icon: Users
     },
     {
       title: "Events & Webinars",
-      description: "Events & Webinars events calendars for rtay and opportuniamhs.",
+      description: "Stay ahead with exclusive workshops, industry seminars, and networking sessions.",
       icon: Calendar
     }
   ];
 
   return (
-    <div className="w-full bg-[#f8f5fc] text-[#1e102a] min-h-screen py-12 px-6 sm:px-10 lg:px-16 relative overflow-hidden font-sans">
-      
-      {/* ----------------- ELEGANT BACKGROUND WAVES & GLOWS ----------------- */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Top-right floating glass sheets & blur */}
-        <div className="absolute -top-20 -right-20 w-[650px] h-[650px] bg-gradient-to-br from-purple-200/50 via-purple-300/30 to-transparent rounded-[80px] rotate-[25deg] border border-white/60 blur-[1px]" />
+    <div className="w-full bg-[#FAF5FF] text-[#2E1065] font-sans overflow-hidden">
+      {/* ----------------- TOP HERO SECTION ----------------- */}
+      <section className="relative w-full border-b border-purple-100 min-h-[580px] lg:min-h-[640px] flex items-center">
         
-        {/* Soft diagonal silk wave effects */}
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-[500px] bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-purple-300/30 via-purple-100/20 to-transparent pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-[700px] h-[350px] bg-gradient-to-r from-purple-200/40 via-indigo-100/30 to-transparent rounded-full blur-3xl rotate-[-10deg]" />
-      </div>
+        {/* Full-width Background Image */}
+        <div className="absolute inset-0 w-full h-full">
+          <img 
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" 
+            alt="Students working together" 
+            className="w-full h-full object-cover object-center"
+          />
 
-      <div className="max-w-7xl mx-auto relative z-10 space-y-16">
-        
-        {/* ----------------- HERO TOP SECTION ----------------- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8">
+          {/* Left-to-Right Lavender Fade Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF5FF] via-[#FAF5FF]/90 to-[#FAF5FF]/20 lg:w-[70%]" />
           
-          {/* LEFT: Typography & CTA */}
-          <div className="lg:col-span-6 space-y-7">
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.8rem] font-serif tracking-tight leading-[1.08] text-[#1b0b2e]">
-              WHERE CONNECTION <br />
-              MEETS{" "}
-              <span className="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-[#9b72cf] via-[#c097ee] to-[#d8bbf7]">
-                OPPORTUNITIES
+          {/* Mobile Top/Bottom Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF5FF] via-[#FAF5FF]/40 to-transparent lg:hidden" />
+        </div>
+
+        {/* Content Box */}
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center relative z-10">
+          
+          {/* LEFT COLUMN: Text Content */}
+          <div className="lg:col-span-7 px-6 sm:px-12 lg:px-16 py-12 lg:py-20 space-y-6">
+            {/* Top Tagline */}
+            <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#A855F7] uppercase">
+              INTRODUCING MENTORA
+            </span>
+
+            {/* Heading */}
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight leading-[1.1] text-[#2E1065]">
+              Where connection <br />
+              meets{" "}
+              <span className="text-[#9333EA] font-semibold italic">
+                opportunities
               </span>
             </h1>
 
-            <p className="text-[13px] sm:text-[14px] font-semibold tracking-wider text-[#3c2a52] uppercase max-w-lg leading-relaxed">
+            {/* Description */}
+            <p className="text-sm sm:text-base text-[#5B21B6]/90 leading-relaxed max-w-xl font-normal pt-1">
               Mentora bridges the gap between ambitious students and experienced alumni. 
-              Unlock career guidance, build professional networks, and discover exclusive opportunities
+              Unlock powerful career guidance, build lasting professional networks, and 
+              discover exclusive industry opportunities tailored just for you.
             </p>
 
+            {/* Divider */}
+            <div className="w-full max-w-md border-t border-purple-200 my-6" />
+
+            {/* CTA Button */}
             <div className="pt-2">
-              <Button 
-                className="bg-gradient-to-r from-[#8155d5] via-[#9469e3] to-[#b38cf4] hover:opacity-95 text-white font-medium text-xs tracking-widest uppercase px-7 py-3.5 rounded-full shadow-lg shadow-purple-300/60 flex items-center gap-2"
+              <button 
+                className="bg-[#9333EA] hover:bg-[#7E22CE] text-white font-semibold text-sm px-7 py-3.5 rounded-xl transition-all duration-300 flex items-center gap-2 shadow-lg shadow-purple-300/50"
               >
-                <span>EXPLORE MENTORA</span>
-                <ArrowUpRight size={15} />
-              </Button>
-            </div>
-          </div>
-
-          {/* RIGHT: Precise 3-Column Geometric Image Collage */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="grid grid-cols-3 gap-3.5 w-full max-w-[490px] h-[370px] relative">
-              
-              {/* Purple glow backdrop for images */}
-              <div className="absolute -inset-6 bg-gradient-to-tr from-purple-300/40 via-purple-200/20 to-indigo-200/30 rounded-[3rem] blur-2xl -z-10" />
-
-              {/* Column 1 */}
-              <div className="flex flex-col gap-3.5">
-                <div className="h-[38%] rounded-2xl bg-gradient-to-tr from-purple-200/70 to-purple-100/30 border border-white/80 shadow-sm" />
-                <div className="h-[62%] rounded-2xl overflow-hidden border border-white/90 shadow-md relative group">
-                  <img 
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" 
-                    alt="Mentorship" 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-purple-900/10" />
-                </div>
-              </div>
-
-              {/* Column 2 */}
-              <div className="flex flex-col gap-3.5 pt-6">
-                <div className="h-[65%] rounded-2xl overflow-hidden border border-white/90 shadow-md relative group">
-                  <img 
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop" 
-                    alt="Collaboration" 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-purple-900/10" />
-                </div>
-                <div className="h-[35%] rounded-2xl bg-gradient-to-b from-purple-300/60 to-purple-200/40 border border-white/80 shadow-sm" />
-              </div>
-
-              {/* Column 3 */}
-              <div className="flex flex-col gap-3.5">
-                <div className="h-[62%] rounded-2xl overflow-hidden border border-white/90 shadow-md relative group">
-                  <img 
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop" 
-                    alt="Discussion" 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-purple-900/10" />
-                </div>
-                <div className="h-[38%] rounded-2xl bg-gradient-to-t from-purple-300/50 to-purple-100/30 border border-white/80 shadow-sm" />
-              </div>
-
+                <span>Explore Mentora</span>
+                <ArrowRight size={18} />
+              </button>
             </div>
           </div>
 
         </div>
+      </section>
 
-        {/* ----------------- BOTTOM OPPORTUNITIES SECTION ----------------- */}
-        <div className="bg-white/50 backdrop-blur-2xl border border-white/80 rounded-[2.5rem] p-8 sm:p-10 shadow-2xl shadow-purple-950/5">
+      {/* ----------------- BOTTOM OPPORTUNITIES SECTION ----------------- */}
+      <section className="relative w-full py-16 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto">
+        
+        {/* Soft Ambient Lavender Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-purple-300/30 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="relative z-10 bg-white/80 backdrop-blur-xl border border-purple-100 rounded-[2.5rem] p-8 sm:p-10 shadow-xl shadow-purple-900/5">
           
-          {/* Header Action Button */}
-          <div className="flex justify-end mb-8">
-            <Button 
-              className="bg-white/80 hover:bg-white text-[#2a1740] border border-[#2a1740]/80 shadow-sm transition-all font-semibold px-6 py-2 rounded-full text-xs uppercase tracking-wider flex items-center gap-2"
+          {/* Header Action Row */}
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#2E1065]">
+              Explore Services
+            </h2>
+            <button 
+              className="bg-purple-50 hover:bg-purple-100 text-[#7E22CE] border border-purple-200 shadow-sm transition-all font-semibold px-5 py-2 rounded-full text-xs uppercase tracking-wider flex items-center gap-2"
             >
               <span>ALL OPPORTUNITIES</span>
               <Plus size={15} />
-            </Button>
+            </button>
           </div>
 
-          {/* Glowing Purple Cards Grid */}
+          {/* 4 Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
                 <div 
                   key={index}
-                  className="p-7 rounded-[2rem] bg-gradient-to-b from-[#f2ebfb] via-[#ebdcf8] to-[#f4eefc] border border-white/90 shadow-[0_4px_20px_rgba(155,114,207,0.08)] hover:shadow-[0_8px_25px_rgba(155,114,207,0.18)] transition-all duration-300 flex flex-col justify-between h-[240px] group"
+                  className="p-7 rounded-[2rem] bg-purple-50/50 border border-purple-100/80 hover:border-purple-300 hover:bg-white transition-all duration-300 flex flex-col justify-between h-[240px] group shadow-sm hover:shadow-md"
                 >
                   <div className="space-y-4">
-                    {/* Soft Neon Glowing Icon Square */}
-                    <div className="w-13 h-13 p-3 rounded-2xl bg-white/90 border border-purple-200/80 flex items-center justify-center text-[#7e53d4] shadow-[0_0_15px_rgba(167,123,238,0.3)] group-hover:scale-105 transition-transform">
-                      <Icon size={24} />
+                    {/* Icon Square */}
+                    <div className="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-200 flex items-center justify-center text-[#9333EA] group-hover:bg-[#9333EA] group-hover:text-white group-hover:scale-105 transition-all">
+                      <Icon size={22} />
                     </div>
 
-                    <h3 className="text-xl font-serif font-bold text-[#1f1032]">
+                    <h3 className="text-lg font-bold text-[#2E1065] tracking-tight">
                       {service.title}
                     </h3>
                     
-                    <p className="text-[12px] text-[#5d4c72] leading-relaxed font-normal">
+                    <p className="text-xs text-[#5B21B6]/80 leading-relaxed font-normal">
                       {service.description}
                     </p>
                   </div>
@@ -171,9 +147,7 @@ export default function HomeBanner() {
           </div>
 
         </div>
-
-      </div>
-
+      </section>
     </div>
   );
 }

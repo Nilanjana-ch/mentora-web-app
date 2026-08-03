@@ -7,9 +7,9 @@ import Banner from "./components/Banner";
 export default function Home() {
   return (
     <div className="">
-      <Navbar></Navbar>
+      {/* <Navbar></Navbar> */}
       <Banner></Banner>
-      <Footer></Footer>
+      {/* <Footer></Footer> */}
     </div>
   );
 }
