@@ -100,32 +100,32 @@ export default function AllOpportunities() {
   }, [filtered, currentPage, perPage]);
 
   return (
-    <div className="relative min-h-screen text-slate-800 font-sans pb-24 overflow-hidden bg-slate-50/50">
+    <div className="relative min-h-screen text-slate-800 font-sans pb-24 overflow-hidden bg-slate-100/70">
       {/* ---------------- EDUCATIONAL BACKGROUND LAYERS ---------------- */}
       
-      {/* 1. Subtle Architectural / University Campus Image Tint */}
+      {/* 1. Enhanced Architectural / University Campus Image Tint */}
       <div 
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-[0.06] pointer-events-none mix-blend-multiply"
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-18 pointer-events-none mix-blend-multiply"
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop')`,
         }}
       />
 
-      {/* 2. Educational Dot Grid Pattern Overlay */}
-      <div className="fixed inset-0 bg-[radial-gradient(#c084fc_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.25] pointer-events-none" />
+      {/* 2. Enhanced Educational Dot Grid Pattern Overlay */}
+      <div className="fixed inset-0 bg-[radial-gradient(#a855f7_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-50 pointer-events-none" />
 
-      {/* 3. Ambient Lavender & Soft Indigo Glowing Orbs */}
-      <div className="fixed top-[-5%] left-[-10%] w-[600px] h-[600px] bg-purple-300/30 rounded-full blur-[140px] pointer-events-none" />
-      <div className="fixed top-[40%] right-[-10%] w-[500px] h-[500px] bg-indigo-200/40 rounded-full blur-[150px] pointer-events-none" />
-      <div className="fixed bottom-[-10%] left-[20%] w-[600px] h-[600px] bg-violet-200/30 rounded-full blur-[160px] pointer-events-none" />
+      {/* 3. High Visibility Vibrant Lavender & Soft Indigo Glowing Orbs */}
+      <div className="fixed top-[-5%] left-[-10%] w-[650px] h-[650px] bg-purple-400/40 rounded-full blur-[120px] pointer-events-none" />
+      <div className="fixed top-[35%] right-[-10%] w-[550px] h-[550px] bg-indigo-300/50 rounded-full blur-[130px] pointer-events-none" />
+      <div className="fixed bottom-[-10%] left-[15%] w-[650px] h-[650px] bg-violet-300/45 rounded-full blur-[140px] pointer-events-none" />
 
       {/* ---------------- HERO HEADER ---------------- */}
-      <div className="relative z-10 pt-16 pb-12 border-b border-purple-100/60 bg-gradient-to-b from-purple-100/40 via-white/50 to-transparent backdrop-blur-xs">
+      <div className="relative z-10 pt-16 pb-12 border-b border-purple-200/60 bg-gradient-to-b from-purple-100/60 via-white/40 to-transparent backdrop-blur-xs">
         <div className="max-w-6xl mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100/80 text-purple-800 text-xs font-bold mb-4 border border-purple-200 shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100/90 text-purple-800 text-xs font-bold mb-4 border border-purple-200 shadow-sm"
           >
             <GraduationCap size={16} className="text-purple-600" />
             <span>Academic & Opportunity Portal</span>
