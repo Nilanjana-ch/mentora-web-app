@@ -242,7 +242,7 @@ export default function AllOpportunities() {
               <BookOpen size={22} />
             </div>
             <h3 className="text-base font-bold text-slate-900">No Opportunities Found</h3>
-            <p className="text-xs text-slate-500 mt-1">We couldn't find any opportunities matching your selected filters.</p>
+            <p className="text-xs text-slate-500 mt-1">We could not find any opportunities matching your selected filters.</p>
             <button
               onClick={handleReset}
               className="mt-5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-purple-600/20 cursor-pointer"

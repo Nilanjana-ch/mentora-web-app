@@ -40,19 +40,21 @@ export default function DashboardLayout({ children }) {
   const menuItems = {
     student: [
       { label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
-      { label: "Interested Items", href: "/dashboard/interested", icon: Heart },
+      { label: "Interested Items", href: "/dashboard/my-requests", icon: Heart },
       { label: "Profile", href: "/dashboard/profile", icon: User },
     ],
     alumni: [
       { label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
       { label: "Alumni Network", href: "/dashboard/alumni-network", icon: GraduationCap },
       { label: "Add Post", href: "/dashboard/add-post", icon: PlusCircleIcon },
+      { label: "My Posts", href: "/dashboard/my-posts", icon: Home },
       { label: "Profile", href: "/dashboard/profile", icon: User },
     ],
     teacher: [
       { label: "Teacher Overview", href: "/dashboard/overview", icon: LayoutDashboard },
-      { label: "Manage Classes", href: "/dashboard/classes", icon: BookOpen },
+      { label: "Interest Received", href: "/dashboard/received-interests", icon: BookOpen },
       { label: "Add Post", href: "/dashboard/add-post", icon: PlusCircleIcon },
+      { label: "My Posts", href: "/dashboard/my-posts", icon: Home },
       { label: "Profile", href: "/dashboard/profile", icon: User },
     ],
     admin: [

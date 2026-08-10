@@ -11,9 +11,23 @@ export async function getPostById(id) {
   return res.json();
 }
 
+export async function getPostsByAuthor(email) {
+  const res = await fetch(`${BASE_URL}/posts/author/${email}`, { cache: 'no-store' });
+  return res.json();
+}
+
 export async function addPost(payload) {
   const res = await fetch(`${BASE_URL}/posts`, {
     method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  return res.json();
+}
+
+export async function updatePost(id, payload) {
+  const res = await fetch(`${BASE_URL}/posts/${id}`, {
+    method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
