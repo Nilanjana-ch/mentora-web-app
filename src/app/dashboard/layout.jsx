@@ -52,6 +52,7 @@ export default function DashboardLayout({ children }) {
     ],
     teacher: [
       { label: "Teacher Overview", href: "/dashboard/overview", icon: LayoutDashboard },
+      { label: "Supervised Students", href: "/dashboard/supervised-students", icon: GraduationCap },
       { label: "Interest Received", href: "/dashboard/received-interests", icon: BookOpen },
       { label: "Add Post", href: "/dashboard/add-post", icon: PlusCircleIcon },
       { label: "My Posts", href: "/dashboard/my-posts", icon: Home },
