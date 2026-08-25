@@ -1,28 +1,22 @@
 'use client';
 
-
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
-// import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
-import { Check, Eye, EyeOff as EyeSlash } from "lucide-react";
-import { Button, FieldError, Form, Input, Label, TextField } from "@heroui/react";
-
+import { Check, Eye, EyeOff as EyeSlash, Sparkles, AlertCircle } from "lucide-react";
 
 const SigninPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState({ type: null, message: "" });
   const [isLoading, setIsLoading] = useState(false);
 
-
   const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const userData = Object.fromEntries(formData.entries());
 
-
     setStatus({ type: null, message: "" });
     setIsLoading(true);
-
 
     try {
       const { data, error } = await authClient.signIn.email({
@@ -30,12 +24,10 @@ const SigninPage = () => {
         password: userData.password,
       });
 
-
       if (error) {
         setStatus({ type: "error", message: error.message || "Invalid email or password." });
       } else {
         setStatus({ type: "success", message: "Logged in successfully. Redirecting..." });
-        // Route to your dashboard/home page after login
         window.location.href = "/";
       }
     } catch {
@@ -45,107 +37,134 @@ const SigninPage = () => {
     }
   };
 
-  const handleGoogleLogin =async () => {
-      await authClient.signIn.social({
+  const handleGoogleLogin = async () => {
+    await authClient.signIn.social({
       provider: "google",
       callbackURL: '/',
-      });
-    }
-
+    });
+  };
 
   return (
-    <section className="w-full min-h-screen bg-[#f8f9fa] flex items-center justify-center px-4 py-12">
-      {status.type && (
-        <div
-          className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl border max-w-sm shadow-sm ${
-            status.type === "success"
-              ? "bg-green-50 border-green-200 text-green-700"
-              : "bg-red-50 border-red-200 text-red-700"
-          }`}
-        >
-          <span className="text-sm font-medium">{status.message}</span>
-          <button
-            type="button"
-            onClick={() => setStatus({ type: null, message: "" })}
-            className="ml-auto text-xs font-bold hover:opacity-70"
+    <section className="relative w-full min-h-screen bg-gradient-to-br from-purple-50 via-white to-indigo-50/50 flex items-center justify-center px-4 py-12 overflow-hidden">
+      {/* Aesthetic Lavender Ambient Orbs */}
+      <div className="absolute top-1/4 -left-20 w-72 h-72 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-indigo-200/40 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Floating Status Toast */}
+      <AnimatePresence>
+        {status.type && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl border backdrop-blur-md max-w-sm shadow-lg ${
+              status.type === "success"
+                ? "bg-purple-900/90 border-purple-700 text-purple-100"
+                : "bg-red-900/90 border-red-700 text-red-100"
+            }`}
           >
-            ✕
-          </button>
+            {status.type === "success" ? (
+              <Sparkles className="h-4 w-4 text-purple-300" />
+            ) : (
+              <AlertCircle className="h-4 w-4 text-red-300" />
+            )}
+            <span className="text-sm font-medium">{status.message}</span>
+            <button
+              type="button"
+              onClick={() => setStatus({ type: null, message: "" })}
+              className="ml-auto text-xs font-bold hover:opacity-70 text-purple-200"
+            >
+              ✕
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main Glassmorphic Lavender Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="w-full max-w-[420px] bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-[0_20px_50px_rgba(147,51,234,0.08)] border border-purple-100 space-y-6 relative z-10"
+      >
+        {/* Header */}
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-purple-100/60 text-purple-600 mb-2">
+            <Sparkles className="w-6 h-6" />
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900">Welcome back</h1>
+          <p className="text-sm text-purple-900/60 font-medium">Log in to your Mentora account</p>
         </div>
-      )}
 
-
-      <div className="w-full max-w-[420px] bg-white rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-100 space-y-6">
-        <div className="text-center space-y-1.5">
-          <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
-          <p className="text-sm text-gray-500">Log in to your Interhive account</p>
-        </div>
-
-
-        <Form className="flex flex-col gap-4" onSubmit={onSubmit}>
+        {/* Form */}
+        <form className="flex flex-col gap-4" onSubmit={onSubmit}>
           {/* Email */}
-          <TextField
-            isRequired
-            name="email"
-            type="email"
-            validate={(value) =>
-              !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value) ? "Please enter a valid email address" : null
-            }
-          >
-            <Label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Email</Label>
-            <Input
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[11px] font-bold text-purple-900/70 uppercase tracking-wider">
+              Email
+            </label>
+            <input
+              required
               name="email"
+              type="email"
               placeholder="you@example.com"
               disabled={isLoading}
-              className="w-full h-12 rounded-xl bg-white border border-gray-200 px-4 mt-1 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900 transition-all disabled:opacity-50"
+              className="w-full h-12 rounded-2xl bg-purple-50/40 border border-purple-100 px-4 text-sm text-gray-900 placeholder-purple-300 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all disabled:opacity-50"
             />
-            <FieldError className="text-xs text-red-600 mt-1" />
-          </TextField>
-
+          </div>
 
           {/* Password */}
-          <TextField isRequired name="password" type={showPassword ? "text" : "password"}>
+          <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Password</Label>
-              <a href="/auth/forgot-password" className="text-xs text-gray-500 hover:text-gray-900 hover:underline">
+              <label className="text-[11px] font-bold text-purple-900/70 uppercase tracking-wider">
+                Password
+              </label>
+              <a href="/auth/forgot-password" className="text-xs font-semibold text-purple-600 hover:text-purple-800 transition-colors">
                 Forgot password?
               </a>
             </div>
-            <div className="relative mt-1">
-              <Input
+            <div className="relative">
+              <input
+                required
                 name="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 disabled={isLoading}
-                className="w-full h-12 rounded-xl bg-white border border-gray-200 pl-4 pr-12 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900 transition-all disabled:opacity-50"
+                className="w-full h-12 rounded-2xl bg-purple-50/40 border border-purple-100 pl-4 pr-12 text-sm text-gray-900 placeholder-purple-300 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all disabled:opacity-50"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
+                className="absolute inset-y-0 right-0 pr-4 flex items-center text-purple-400 hover:text-purple-600 transition-colors"
               >
                 {showPassword ? <EyeSlash className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            <FieldError className="text-xs text-red-600 mt-1" />
-          </TextField>
+          </div>
 
-
-          {/* Submit */}
-          <Button
+          {/* Log In Button */}
+          <button
             type="submit"
-            isDisabled={isLoading}
-            className="w-full h-12 rounded-xl bg-gray-900 text-white font-medium text-sm hover:bg-black active:scale-[0.99] transition-all mt-2 disabled:opacity-50 flex items-center justify-center gap-2"
+            disabled={isLoading}
+            className="w-full h-12 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-sm shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98] transition-all mt-2 disabled:opacity-50 flex items-center justify-center gap-2"
           >
             <Check className="h-4 w-4" />
             {isLoading ? "Logging in..." : "Log in"}
-          </Button>
-        </Form>
+          </button>
+        </form>
+
+        {/* Divider */}
+        <div className="relative flex items-center justify-center">
+          <div className="w-full border-t border-purple-100" />
+          <span className="absolute bg-white px-3 text-xs font-medium text-purple-400">or</span>
+        </div>
 
         {/* Google Button */}
-        <button onClick={handleGoogleLogin}
+        <button
+          onClick={handleGoogleLogin}
           type="button"
           disabled={isLoading}
-          className="w-full h-12 rounded-xl bg-white border border-gray-200 text-black font-semibold text-sm hover:bg-gray-50 active:scale-[0.99] transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+          className="w-full h-12 rounded-2xl bg-white border border-purple-100 text-gray-700 font-semibold text-sm hover:bg-purple-50/50 hover:border-purple-200 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-3 shadow-sm"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -156,18 +175,16 @@ const SigninPage = () => {
           Continue with Google
         </button>
 
-
-        <p className="text-center text-sm text-gray-500">
+        {/* Footer */}
+        <p className="text-center text-sm text-purple-900/60 font-medium">
           Don&apos;t have an account?{" "}
-          <a href="/auth/signup" className="text-gray-900 font-medium hover:underline">
+          <a href="/auth/signup" className="text-purple-600 font-bold hover:text-purple-800 hover:underline transition-colors">
             Sign up
           </a>
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 };
 
-
 export default SigninPage;
-

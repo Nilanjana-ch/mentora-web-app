@@ -2,12 +2,30 @@
 
 import React, { useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { X, Upload } from "lucide-react";
+import {
+  X,
+  Upload,
+  PlusCircle,
+  Sparkles,
+  Loader2,
+  Check,
+  Building2,
+  Briefcase,
+  FileText,
+  Calendar,
+  Award,
+  MapPin,
+  Link2,
+  ImageIcon,
+} from "lucide-react";
 import { addPost } from "../../../lib/api/post";
-// import { addPost } from "@/lib/api/posts";
 
-
-const departmentsList = ["Comp. Science", "Electronics", "Mathematics", "Mechanical"];
+const departmentsList = [
+  "Comp. Science",
+  "Electronics",
+  "Mathematics",
+  "Mechanical",
+];
 const workModes = ["remote", "hybrid", "on-site"];
 
 const CreateOpportunityForm = () => {
@@ -56,10 +74,14 @@ const CreateOpportunityForm = () => {
       });
       const data = await res.json();
 
-      setCoverImage({
-        url: data.data.url,
-        preview: data.data.display_url,
-      });
+      if (data.success) {
+        setCoverImage({
+          url: data.data.url,
+          preview: data.data.display_url,
+        });
+      } else {
+        alert("Image upload failed. Try again.");
+      }
     } catch (err) {
       console.error(err);
       alert("Image upload failed. Try again.");
@@ -78,10 +100,12 @@ const CreateOpportunityForm = () => {
     const newErrors = {};
     if (!data.category) newErrors.category = "Category is required";
     if (!data.title) newErrors.title = "Opportunity title is required";
-    if (!data.organization) newErrors.organization = "Organization name is required";
+    if (!data.organization)
+      newErrors.organization = "Organization name is required";
     if (!data.description) newErrors.description = "Description is required";
     if (skills.length === 0) newErrors.skills = "At least one skill is required";
-    if (departments.length === 0) newErrors.departments = "Select at least one department";
+    if (departments.length === 0)
+      newErrors.departments = "Select at least one department";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -105,7 +129,7 @@ const CreateOpportunityForm = () => {
       const result = await addPost(payload);
 
       if (result.insertedId) {
-        alert("Opportunity published!"); // eita pore toast diye replace koro
+        alert("Opportunity published successfully!");
         e.target.reset();
         setSkills([]);
         setDepartments([]);
@@ -122,177 +146,355 @@ const CreateOpportunityForm = () => {
     }
   };
 
-  const inputClass = `w-full border rounded-lg px-4 h-12 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-ring transition`;
-  const labelClass = `text-sm font-semibold text-foreground mb-1 block`;
-  const errorClass = `text-xs text-red-500 mt-1`;
+  const inputClass = (hasError) =>
+    `w-full bg-white/95 border rounded-xl px-4 h-11 text-sm text-slate-800 font-medium placeholder:text-slate-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200/80 transition-all duration-200 ${
+      hasError ? "border-red-400 bg-red-50/30" : "border-purple-100/90"
+    }`;
+
+  const labelClass = `text-xs md:text-sm font-bold text-slate-700 uppercase tracking-wide mb-2 flex items-center gap-2`;
+  const errorClass = `text-xs font-semibold text-red-500 mt-1.5`;
 
   return (
-    <div className="min-h-screen bg-background py-10 px-4">
-      <div className="max-w-4xl mx-auto bg-card border border-border rounded-xl p-8 shadow-sm">
-        <form onSubmit={handleSubmit} className="space-y-6">
+    <div className="min-h-screen w-full relative bg-slate-50 overflow-hidden py-10 px-4 md:px-6">
+      {/* ================= BACKGROUND GRAPHICS ================= */}
+      {/* Aurora Ambient Lighting Glows */}
+      <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-gradient-to-br from-purple-300/50 via-purple-200/40 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-[420px] h-[420px] rounded-full bg-gradient-to-tl from-indigo-200/40 via-purple-200/30 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 left-1/3 w-[380px] h-[380px] rounded-full bg-purple-100/60 blur-3xl pointer-events-none" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className={labelClass}>Category</label>
-              <select name="category" defaultValue="" className={`${inputClass} ${errors.category ? "border-red-400" : "border-border"} bg-card`}>
-                <option value="" disabled>Select category</option>
-                <option value="research-lab">Research Lab</option>
-                <option value="internship">Internship</option>
-                <option value="full-time">Full-time Role</option>
-                <option value="project">Project Collaboration</option>
-              </select>
-              {errors.category && <p className={errorClass}>{errors.category}</p>}
+      {/* SVG Grid Overlay Pattern */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-[0.35]"
+        style={{
+          backgroundImage: `radial-gradient(#9333ea 0.75px, transparent 0.75px)`,
+          backgroundSize: "24px 24px"
+        }}
+      />
+      {/* ======================================================= */}
+
+      <div className="relative z-10 max-w-4xl mx-auto">
+        {/* Form Header */}
+        <div className="mb-6 pb-4 border-b border-purple-200/60 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="p-3.5 rounded-2xl bg-white/90 text-purple-600 shadow-xs border border-purple-200/70 backdrop-blur-md">
+              <PlusCircle className="w-6 h-6" strokeWidth={2.2} />
             </div>
             <div>
-              <label className={labelClass}>Opportunity Title</label>
-              <input name="title" placeholder="Lead Research Assistant in Neural Robotics" className={`${inputClass} ${errors.title ? "border-red-400" : "border-border"}`} />
-              {errors.title && <p className={errorClass}>{errors.title}</p>}
-            </div>
-          </div>
-
-          <div>
-            <label className={labelClass}>Organization / Department / Lab Name</label>
-            <input name="organization" placeholder="Cognitive Systems Lab, Stanford University" className={`${inputClass} ${errors.organization ? "border-red-400" : "border-border"}`} />
-            {errors.organization && <p className={errorClass}>{errors.organization}</p>}
-          </div>
-
-          <div>
-            <label className={labelClass}>Detailed Description</label>
-            <textarea
-              name="description"
-              rows={4}
-              placeholder="Describe the responsibilities, project scope, and what the ideal candidate looks like..."
-              className={`w-full border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-ring transition resize-none ${errors.description ? "border-red-400" : "border-border"}`}
-            />
-            {errors.description && <p className={errorClass}>{errors.description}</p>}
-          </div>
-
-          <div>
-            <label className={labelClass}>Required Skills</label>
-            <div className={`flex flex-wrap gap-2 items-center border rounded-lg px-3 py-2 ${errors.skills ? "border-red-400" : "border-border"}`}>
-              {skills.map((skill) => (
-                <span key={skill} className="flex items-center gap-1 bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-md">
-                  {skill}
-                  <X size={12} className="cursor-pointer" onClick={() => removeSkill(skill)} />
+              <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                Post New Opportunity
+                <span className="bg-purple-100 text-purple-700 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-purple-200">
+                  Faculty & Alumni
                 </span>
-              ))}
-              <input
-                value={skillInput}
-                onChange={(e) => setSkillInput(e.target.value)}
-                onKeyDown={addSkill}
-                placeholder="Add skill..."
-                className="flex-1 min-w-[100px] outline-none text-sm h-8"
-              />
-            </div>
-            {errors.skills && <p className={errorClass}>{errors.skills}</p>}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className={labelClass}>Eligible Departments</label>
-              <div className="grid grid-cols-2 gap-y-2 gap-x-2 mt-1">
-                {departmentsList.map((item) => (
-                  <label key={item} className="flex items-center gap-2 cursor-pointer text-sm text-foreground">
-                    <input
-                      type="checkbox"
-                      checked={departments.includes(item)}
-                      onChange={() => toggleDepartment(item)}
-                      className="w-4 h-4 accent-blue-600"
-                    />
-                    {item}
-                  </label>
-                ))}
-              </div>
-              {errors.departments && <p className={errorClass}>{errors.departments}</p>}
-            </div>
-            <div className="space-y-4">
-              <div>
-                <label className={labelClass}>Min. CGPA (optional)</label>
-                <input name="minCGPA" type="number" step="0.01" placeholder="3.00" className={`${inputClass} border-border`} />
-              </div>
-              <div>
-                <label className={labelClass}>Application Deadline</label>
-                <input name="deadline" type="date" className={`${inputClass} border-border`} />
-              </div>
+              </h1>
+              <p className="text-sm text-slate-500 font-medium mt-0.5">
+                Publish lab positions, internships, or project collaborations for students.
+              </p>
             </div>
           </div>
+        </div>
 
-          <div>
-            <label className={labelClass}>Work Mode</label>
-            <div className="grid grid-cols-3 gap-3 mt-1">
-              {workModes.map((mode) => (
-                <button
-                  type="button"
-                  key={mode}
-                  onClick={() => setWorkMode(mode)}
-                  className={`h-12 rounded-lg text-sm font-medium border capitalize transition
-                    ${workMode === mode ? "bg-blue-600 text-white border-blue-600" : "bg-card text-foreground border-border"}`}
+        {/* Main Form Container (Glassmorphic Card) */}
+        <div className="bg-white/85 backdrop-blur-md border border-purple-200/70 rounded-3xl p-6 md:p-8 shadow-sm relative overflow-hidden">
+          {/* Subtle Top Right Card Accent */}
+          <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-purple-100/60 to-transparent rounded-bl-full pointer-events-none" />
+
+          <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+            {/* Category & Title */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className={labelClass}>
+                  <Briefcase className="w-4 h-4 text-purple-600" />
+                  Category *
+                </label>
+                <select
+                  name="category"
+                  defaultValue=""
+                  className={`${inputClass(errors.category)} font-medium`}
                 >
-                  {mode}
-                </button>
-              ))}
-            </div>
-          </div>
+                  <option value="" disabled>
+                    Select category
+                  </option>
+                  <option value="research-lab">Research Lab</option>
+                  <option value="internship">Internship</option>
+                  <option value="full-time">Full-time Role</option>
+                  <option value="project">Project Collaboration</option>
+                </select>
+                {errors.category && (
+                  <p className={errorClass}>{errors.category}</p>
+                )}
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className={labelClass}>Office Location</label>
-              <input name="location" placeholder="Palo Alto, CA" className={`${inputClass} border-border`} />
-            </div>
-            <div>
-              <label className={labelClass}>External Link (optional)</label>
-              <input name="externalLink" placeholder="https://lab-portal.university.edu" className={`${inputClass} border-border`} />
-            </div>
-          </div>
-
-          <div>
-            <label className={labelClass}>Cover Image (optional)</label>
-            {!coverImage ? (
-              <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 transition">
-                <div className="flex flex-col items-center gap-2">
-                  {uploading ? (
-                    <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <Upload size={22} className="text-gray-400" />
-                      <p className="text-sm text-gray-500">Click to upload image</p>
-                      <p className="text-xs text-gray-400">PNG, JPG, WEBP</p>
-                    </>
-                  )}
-                </div>
+              <div>
+                <label className={labelClass}>
+                  <Sparkles className="w-4 h-4 text-purple-600" />
+                  Opportunity Title *
+                </label>
                 <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  className="hidden"
-                  disabled={uploading}
+                  name="title"
+                  placeholder="e.g. Lead Research Assistant in Neural Robotics"
+                  className={inputClass(errors.title)}
                 />
-              </label>
-            ) : (
-              <div className="relative w-40 group">
-                <img src={coverImage.preview} alt="cover preview" className="w-full h-32 object-cover rounded-lg border border-border" />
-                <button
-                  type="button"
-                  onClick={removeImage}
-                  className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
-                >
-                  <X size={12} />
-                </button>
+                {errors.title && <p className={errorClass}>{errors.title}</p>}
               </div>
-            )}
-          </div>
+            </div>
 
-          <div>
-            <button
-              type="submit"
-              disabled={submitting || uploading}
-              className="bg-black text-white text-sm font-semibold px-8 py-3 rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
-            >
-              {submitting ? "Publishing..." : "Publish Opportunity"}
-            </button>
-          </div>
+            {/* Organization */}
+            <div>
+              <label className={labelClass}>
+                <Building2 className="w-4 h-4 text-purple-600" />
+                Organization / Department / Lab Name *
+              </label>
+              <input
+                name="organization"
+                placeholder="e.g. Cognitive Systems Lab, Stanford University"
+                className={inputClass(errors.organization)}
+              />
+              {errors.organization && (
+                <p className={errorClass}>{errors.organization}</p>
+              )}
+            </div>
 
-        </form>
+            {/* Description */}
+            <div>
+              <label className={labelClass}>
+                <FileText className="w-4 h-4 text-purple-600" />
+                Detailed Description *
+              </label>
+              <textarea
+                name="description"
+                rows={4}
+                placeholder="Describe the responsibilities, project scope, and what the ideal candidate looks like..."
+                className={`w-full bg-white/95 border rounded-xl p-4 text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200/80 transition-all duration-200 resize-none ${
+                  errors.description
+                    ? "border-red-400 bg-red-50/30"
+                    : "border-purple-100/90"
+                }`}
+              />
+              {errors.description && (
+                <p className={errorClass}>{errors.description}</p>
+              )}
+            </div>
+
+            {/* Required Skills */}
+            <div>
+              <label className={labelClass}>
+                <Award className="w-4 h-4 text-purple-600" />
+                Required Skills * (Press Enter to add)
+              </label>
+              <div
+                className={`flex flex-wrap gap-2 items-center border rounded-xl p-3 bg-white/95 transition-all duration-200 ${
+                  errors.skills
+                    ? "border-red-400 bg-red-50/30"
+                    : "border-purple-100/90 focus-within:border-purple-500 focus-within:ring-2 focus-within:ring-purple-200/80"
+                }`}
+              >
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="flex items-center gap-1.5 bg-purple-100 text-purple-800 text-xs font-semibold px-3 py-1 rounded-lg border border-purple-200/70"
+                  >
+                    {skill}
+                    <X
+                      size={14}
+                      className="cursor-pointer text-purple-600 hover:text-purple-900 transition-colors"
+                      onClick={() => removeSkill(skill)}
+                    />
+                  </span>
+                ))}
+                <input
+                  value={skillInput}
+                  onChange={(e) => setSkillInput(e.target.value)}
+                  onKeyDown={addSkill}
+                  placeholder={
+                    skills.length === 0 ? "Type skill & press Enter..." : "Add more..."
+                  }
+                  className="flex-1 min-w-[150px] outline-none text-sm font-medium bg-transparent h-8 text-slate-800 placeholder:text-slate-400 px-1"
+                />
+              </div>
+              {errors.skills && <p className={errorClass}>{errors.skills}</p>}
+            </div>
+
+            {/* Departments & Secondary Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Eligible Departments */}
+              <div className="p-4 bg-purple-50/50 border border-purple-200/60 rounded-xl">
+                <label className={labelClass}>Eligible Departments *</label>
+                <div className="grid grid-cols-2 gap-2.5 mt-2">
+                  {departmentsList.map((item) => {
+                    const checked = departments.includes(item);
+                    return (
+                      <label
+                        key={item}
+                        className={`flex items-center gap-2.5 p-2.5 rounded-lg cursor-pointer border text-xs md:text-sm font-medium transition-all duration-150 ${
+                          checked
+                            ? "bg-purple-600 text-white border-purple-600 font-semibold shadow-xs"
+                            : "bg-white text-slate-700 border-purple-100 hover:border-purple-300"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleDepartment(item)}
+                          className="w-4 h-4 accent-purple-600 rounded"
+                        />
+                        <span className="truncate">{item}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+                {errors.departments && (
+                  <p className={errorClass}>{errors.departments}</p>
+                )}
+              </div>
+
+              {/* CGPA & Deadline */}
+              <div className="space-y-4">
+                <div>
+                  <label className={labelClass}>Min. CGPA (optional)</label>
+                  <input
+                    name="minCGPA"
+                    type="number"
+                    step="0.01"
+                    placeholder="e.g. 3.25"
+                    className={inputClass(false)}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    <Calendar className="w-4 h-4 text-purple-600" />
+                    Application Deadline
+                  </label>
+                  <input
+                    name="deadline"
+                    type="date"
+                    className={inputClass(false)}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Work Mode */}
+            <div>
+              <label className={labelClass}>Work Mode</label>
+              <div className="grid grid-cols-3 gap-3 mt-1">
+                {workModes.map((mode) => {
+                  const isActive = workMode === mode;
+                  return (
+                    <button
+                      type="button"
+                      key={mode}
+                      onClick={() => setWorkMode(mode)}
+                      className={`h-11 rounded-xl text-xs md:text-sm font-semibold border capitalize transition-all duration-200 flex items-center justify-center gap-1.5 ${
+                        isActive
+                          ? "bg-purple-600 text-white border-purple-600 shadow-xs"
+                          : "bg-white text-slate-700 border-purple-100 hover:border-purple-300 hover:bg-purple-50/40"
+                      }`}
+                    >
+                      {isActive && <Check className="w-4 h-4" />}
+                      {mode}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Location & External Link */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className={labelClass}>
+                  <MapPin className="w-4 h-4 text-purple-600" />
+                  Office Location
+                </label>
+                <input
+                  name="location"
+                  placeholder="e.g. Palo Alto, CA or Building A, Rm 302"
+                  className={inputClass(false)}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>
+                  <Link2 className="w-4 h-4 text-purple-600" />
+                  External Link (optional)
+                </label>
+                <input
+                  name="externalLink"
+                  placeholder="https://lab-portal.university.edu"
+                  className={inputClass(false)}
+                />
+              </div>
+            </div>
+
+            {/* Cover Image Upload */}
+            <div>
+              <label className={labelClass}>
+                <ImageIcon className="w-4 h-4 text-purple-600" />
+                Cover Image (optional)
+              </label>
+              {!coverImage ? (
+                <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-purple-200 rounded-2xl cursor-pointer hover:border-purple-400 hover:bg-purple-50/50 transition-all duration-200 bg-white/60">
+                  <div className="flex flex-col items-center gap-2 p-3 text-center">
+                    {uploading ? (
+                      <Loader2 className="w-6 h-6 text-purple-600 animate-spin" />
+                    ) : (
+                      <>
+                        <Upload size={22} className="text-purple-600" />
+                        <p className="text-sm font-semibold text-slate-700">
+                          Click to upload cover image
+                        </p>
+                        <p className="text-xs text-slate-400">
+                          PNG, JPG, or WEBP (Direct link upload)
+                        </p>
+                      </>
+                    )}
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="hidden"
+                    disabled={uploading}
+                  />
+                </label>
+              ) : (
+                <div className="relative w-44 group">
+                  <img
+                    src={coverImage.preview}
+                    alt="cover preview"
+                    className="w-full h-28 object-cover rounded-xl border border-purple-200 shadow-2xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={removeImage}
+                    className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-xs transition-transform hover:scale-110"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <div className="pt-3 border-t border-purple-200/60 flex justify-end">
+              <button
+                type="submit"
+                disabled={submitting || uploading}
+                className="w-full md:w-auto bg-purple-600 hover:bg-purple-700 active:scale-[0.98] text-white text-sm font-bold px-8 py-3.5 rounded-xl transition-all duration-200 shadow-sm flex items-center justify-center gap-2.5 disabled:opacity-60 cursor-pointer"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Publishing Opportunity...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Publish Opportunity</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
