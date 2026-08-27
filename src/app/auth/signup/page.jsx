@@ -78,7 +78,7 @@ const SignUpPage = () => {
       <div className="w-full max-w-[420px] bg-white rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-gray-100 space-y-6">
         <div className="text-center space-y-1.5">
           <h1 className="text-2xl font-bold text-gray-900">Create your account</h1>
-          <p className="text-sm text-gray-500">Join the Interhive marketplace</p>
+          <p className="text-sm text-gray-500">Join in the community</p>
         </div>
 
         <Form className="flex flex-col gap-4" onSubmit={onSubmit}>
