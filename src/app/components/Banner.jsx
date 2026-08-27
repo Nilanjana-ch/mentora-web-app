@@ -111,75 +111,7 @@ export default function HomeBanner() {
       </section>
 
       {/* ----------------- COMPACT SINGLE-ROW CARDS SECTION ----------------- */}
-      <section className="relative w-full py-12 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto">
-        
-        {/* Ambient Purple Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[250px] bg-purple-400/20 blur-[140px] rounded-full pointer-events-none" />
-
-        <div className="relative z-10 bg-white/40 backdrop-blur-3xl border border-white/80 rounded-[2.5rem] p-6 sm:p-8 shadow-[0_20px_50px_rgba(46,16,101,0.06)]">
-          
-          {/* Header Row */}
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#2E1065]">
-              Mentora Features
-            </h2>
-            <button 
-              type="button"
-              className="bg-white/80 hover:bg-white text-[#7E22CE] border border-purple-200/80 shadow-sm transition-all font-semibold px-4 py-2 rounded-full text-xs uppercase tracking-wider flex items-center gap-1.5 backdrop-blur-md cursor-pointer hover:shadow-md"
-            >
-              <span>Explore All</span>
-              <Plus size={14} />
-            </button>
-          </div>
-
-          {/* 4 CARDS - EXACTLY ONE ROW (lg:grid-cols-4) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map((item, index) => {
-              const Icon = item.icon;
-              const BadgeIcon = item.badgeIcon;
-
-              return (
-                <div 
-                  key={index}
-                  className="relative p-5 rounded-[2rem] bg-gradient-to-br from-[#2E1065] via-[#4C1D95] to-[#7E22CE] text-white shadow-lg shadow-purple-900/15 flex flex-col justify-between h-[220px] group overflow-hidden cursor-pointer hover:shadow-xl hover:shadow-purple-900/30 hover:-translate-y-1.5 transition-all duration-300"
-                >
-                  {/* Subtle Background Glow Orb */}
-                  <div className="absolute -right-8 -bottom-8 w-36 h-36 bg-purple-400/20 rounded-full blur-2xl group-hover:bg-purple-400/35 transition-all pointer-events-none" />
-                  
-                  {/* Top Bar: Icon + Badge */}
-                  <div className="flex justify-between items-start relative z-10">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-purple-200 group-hover:scale-105 group-hover:bg-white group-hover:text-[#9333EA] transition-all duration-300">
-                      <Icon size={22} />
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-medium text-purple-200">
-                      <BadgeIcon size={11} className="text-purple-300" />
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  {/* Center Content */}
-                  <div className="relative z-10 space-y-1">
-                    <h3 className="text-base font-bold tracking-tight text-white group-hover:translate-x-0.5 transition-transform">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-purple-100/80 leading-snug font-normal line-clamp-2">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Bottom Action Hint */}
-                  <div className="flex items-center text-[11px] font-semibold text-purple-200 group-hover:text-white transition-colors gap-1 relative z-10">
-                    <span>{item.actionText}</span>
-                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-      </section>
+     
     </div>
   );
 }

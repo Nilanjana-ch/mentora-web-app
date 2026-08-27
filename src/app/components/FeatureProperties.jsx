@@ -122,7 +122,7 @@ export default function FeaturedOpportunities() {
                       {post?.workMode || "Flexible"}
                     </p>
                     <Link
-                      href={`/all-opportunities/${post?._id}`}
+                      href={`/all-Opportunities/${post._id}`}
                       className="inline-block w-full bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold py-2.5 rounded-lg transition-colors text-center"
                     >
                       View Detail

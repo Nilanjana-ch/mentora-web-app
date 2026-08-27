@@ -1,33 +1,14 @@
 'use client';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { authClient } from '../../lib/auth-client';
-import Image from 'next/image';
-
-// NOTE: To make the "Mentora" name use the designer font (Playfair Display),
-// you must include the Google Font link in your Root Layout (app/layout.js)
-// inside the <head> tag:
-// <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
 
 export default function Navbar() {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const servicesRef = useRef(null);
 
   const { data: session, isPending } = authClient.useSession();
-
-  // Close services dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (servicesRef.current && !servicesRef.current.contains(event.target)) {
-        setIsServicesOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   return (
     <nav className="bg-white/95 backdrop-blur-md text-slate-800 border-b border-purple-100 sticky top-0 z-50 shadow-sm">
@@ -36,19 +17,10 @@ export default function Navbar() {
           
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 cursor-pointer group">
-            {/* The Icon */}
             <span className="text-3xl transition-transform group-hover:scale-105">🎓</span>
-            
-            {/* 
-               CHANGES MADE HERE:
-               1. Applied 'font-[Playfair_Display]' for a designer serif look.
-               2. Applied 'text-purple-900' for dark lavender.
-               3. Applied 'italic' for extra style.
-               4. Removed the span containing the full stop.
-            */}
             <span 
               className="text-3xl font-[Playfair_Display] font-bold italic tracking-tight text-purple-900 transition-colors group-hover:text-purple-700"
-              style={{ fontFamily: "'Playfair Display', serif" }} // Inline fallback if tailwind config isn't set up
+              style={{ fontFamily: "'Playfair Display', serif" }}
             >
               Mentora
             </span>
@@ -63,45 +35,10 @@ export default function Navbar() {
               All Opportunities
             </Link>
             
-            {/* Services Mega-Menu Dropdown */}
-            <div className="relative" ref={servicesRef}>
-              <button 
-                onClick={() => setIsServicesOpen(!isServicesOpen)}
-                className="text-slate-700 hover:text-purple-600 flex items-center gap-1 transition-colors focus:outline-none py-2"
-              >
-                Services
-                <svg className={`w-4 h-4 text-purple-500 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-
-              {isServicesOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 mt-3 w-[480px] bg-white border border-purple-100 rounded-2xl shadow-xl shadow-purple-500/10 p-5 z-50 grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-purple-600 mb-2">Opportunities</p>
-                    <Link href="/job-circulars" onClick={() => setIsServicesOpen(false)} className="block p-2.5 rounded-xl hover:bg-purple-50/70 transition-colors group">
-                      <div className="font-semibold text-slate-800 group-hover:text-purple-700">Job Circulars</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Explore the latest career roles.</div>
-                    </Link>
-                    <Link href="/internships" onClick={() => setIsServicesOpen(false)} className="block p-2.5 rounded-xl hover:bg-purple-50/70 transition-colors group">
-                      <div className="font-semibold text-slate-800 group-hover:text-purple-700">Internships</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Kickstart your career journey.</div>
-                    </Link>
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-purple-600 mb-2">Mentorship</p>
-                    <Link href="/alumni-connect" onClick={() => setIsServicesOpen(false)} className="block p-2.5 rounded-xl hover:bg-purple-50/70 transition-colors group">
-                      <div className="font-semibold text-slate-800 group-hover:text-purple-700">Alumni Connect</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Find mentors in your field.</div>
-                    </Link>
-                    <Link href="/events" onClick={() => setIsServicesOpen(false)} className="block p-2.5 rounded-xl hover:bg-purple-50/70 transition-colors group">
-                      <div className="font-semibold text-slate-800 group-hover:text-purple-700">Events</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Webinars and alumni meetups.</div>
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Services as a simple link */}
+            <Link href="/services" className="text-slate-700 hover:text-purple-600 transition-colors">
+              Services
+            </Link>
 
             <Link href="/about" className="text-slate-700 hover:text-purple-600 transition-colors">
               About Us
@@ -196,20 +133,9 @@ export default function Navbar() {
           <Link href="/all-opportunities" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 px-3 text-slate-800 hover:bg-purple-50 rounded-xl font-medium transition-colors">
             All Opportunities
           </Link>
-          
-          <div className="pl-3 border-l-2 border-purple-500 space-y-2 my-2">
-            <p className="text-xs font-bold text-purple-600 uppercase tracking-wider">Services</p>
-            <Link href="/job-circulars" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 px-3 text-sm text-slate-700 hover:text-purple-600 transition-colors">
-              Job Circulars
-            </Link>
-            <Link href="/internships" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 px-3 text-sm text-slate-700 hover:text-purple-600 transition-colors">
-              Internships
-            </Link>
-            <Link href="/alumni-connect" onClick={() => setIsMobileMenuOpen(false)} className="block py-1.5 px-3 text-sm text-slate-700 hover:text-purple-600 transition-colors">
-              Alumni Connect
-            </Link>
-          </div>
-
+          <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 px-3 text-slate-800 hover:bg-purple-50 rounded-xl font-medium transition-colors">
+            Services
+          </Link>
           <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 px-3 text-slate-800 hover:bg-purple-50 rounded-xl font-medium transition-colors">
             About Us
           </Link>
