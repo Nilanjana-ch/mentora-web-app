@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { bearer } from "better-auth/plugins";
 
 
 
@@ -12,6 +13,7 @@ const db = client.db("mentora");
 
 
 export const auth = betterAuth({
+  plugins: [bearer()],
   emailAndPassword: {
     enabled: true,
   },

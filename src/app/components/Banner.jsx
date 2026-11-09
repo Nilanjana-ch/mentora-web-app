@@ -109,8 +109,6 @@ export default function HomeBanner() {
           </div>
         </div>
       </section>
-
-      {/* ----------------- COMPACT SINGLE-ROW CARDS SECTION ----------------- */}
      
     </div>
   );
