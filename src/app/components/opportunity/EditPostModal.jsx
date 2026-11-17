@@ -51,11 +51,11 @@ export default function EditPostModal({ post, onClose, onUpdated }) {
         onUpdated?.({ ...post, ...data, skills, eligibleDepartments: departments, workMode });
         onClose();
       } else {
-        toast.error("Nothing changed.");
+        alert("Nothing changed.");
       }
     } catch (err) {
       console.error(err);
-      toast.error("Something went wrong.");
+      alert(err.message || "Something went wrong.");
     } finally {
       setSubmitting(false);
     }
