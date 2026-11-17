@@ -1,22 +1,10 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+import { apiFetch } from './client';
 
+export const getUserByEmail = (email) =>
+  apiFetch(`/users/${encodeURIComponent(email)}`);
 
+export const getUsersByRole = (role) =>
+  apiFetch(`/users?role=${encodeURIComponent(role)}`);
 
-export async function getUserByEmail(email) {
-  const res = await fetch(`${BASE_URL}/users/${email}`, { cache: 'no-store' });
-  return res.json();
-}
-
-export async function getUsersByRole(role) {
-  const res = await fetch(`${BASE_URL}/users?role=${role}`, { cache: 'no-store' });
-  return res.json();
-}
-
-export async function updateUser(email, payload) {
-  const res = await fetch(`${BASE_URL}/users/${email}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  return res.json();
-}
+export const updateUser = (email, payload) =>
+  apiFetch(`/users/${encodeURIComponent(email)}`, { method: 'PATCH', body: payload });

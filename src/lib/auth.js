@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { bearer } from "better-auth/plugins";
-
+import { APIError } from "better-auth/api";
 
 
 const client = new MongoClient(process.env.AUTH_DB_URI);
@@ -14,24 +14,44 @@ const db = client.db("mentora");
 
 export const auth = betterAuth({
   plugins: [bearer()],
+
+   rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 60,
+    customRules: {
+      "/sign-in/email": { window: 60, max: 5 },
+      "/sign-up/email": { window: 60, max: 3 },
+    },
+  },
+
   emailAndPassword: {
     enabled: true,
-  },
-  socialProviders: { 
-    google: { 
-            clientId: process.env.GOOGLE_CLIENT_ID, 
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET, 
-        },
   },
   database: mongodbAdapter(db, {
     client,
   }),
+
+  databaseHooks: {
+  user: {
+    create: {
+      before: async (user) => {
+        const role = String(user.role || "student").toLowerCase();
+        if (!["student", "teacher", "alumni"].includes(role)) {
+          throw new APIError("BAD_REQUEST", { message: "Invalid role." });
+        }
+        return { data: user };
+      },
+    },
+  },
+},
+
   user: {
     additionalFields: {
       role: {
         type: "string",
         required: false,
-        defaultValue: "student",
+        defaultValue: "Student",
         input: true, // allows the client to set this value on sign up
       },
     },

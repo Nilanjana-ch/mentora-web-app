@@ -1,34 +1,15 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+import { apiFetch } from './client';
 
-export async function sendRequest(payload) {
-  const res = await fetch(`${BASE_URL}/requests`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  return res.json();
-}
+export const sendRequest = (payload) =>
+  apiFetch('/requests', { method: 'POST', body: payload });
 
-export async function getRequestsByStudent(email) {
-  const res = await fetch(`${BASE_URL}/requests/student/${email}`, { cache: 'no-store' });
-  return res.json();
-}
+export const getRequestsByStudent = (email) =>
+  apiFetch(`/requests/student/${encodeURIComponent(email)}`);
 
-export async function getRequestsByRecipient(email) {
-  const res = await fetch(`${BASE_URL}/requests/recipient/${email}`, { cache: 'no-store' });
-  return res.json();
-}
+export const getRequestsByRecipient = (email) =>
+  apiFetch(`/requests/recipient/${encodeURIComponent(email)}`);
 
-export async function updateRequestStatus(id, status) {
-  const res = await fetch(`${BASE_URL}/requests/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status }),
-  });
-  return res.json();
-}
+export const updateRequestStatus = (id, status) =>
+  apiFetch(`/requests/${id}`, { method: 'PATCH', body: { status } });
 
-export async function cancelRequest(id) {
-  const res = await fetch(`${BASE_URL}/requests/${id}`, { method: 'DELETE' });
-  return res.json();
-}
+export const cancelRequest = (id) => apiFetch(`/requests/${id}`, { method: 'DELETE' });
