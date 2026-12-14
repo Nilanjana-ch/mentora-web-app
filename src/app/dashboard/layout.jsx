@@ -4,20 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { 
-  LayoutDashboard, 
-  CalendarDays, 
-  Heart, 
-  User, 
-  Home, 
-  LogOut, 
-  PlusCircleIcon, 
-  Menu, 
-  X, 
-  BookOpen, 
-  GraduationCap,
-  Sparkles
-} from "lucide-react";
+import { LayoutDashboard, CalendarDays, Heart, User, Home, LogOut, PlusCircleIcon, Menu, X, BookOpen, GraduationCap, MessageCircle, Users } from "lucide-react";
 import { HashLoader } from "react-spinners";
 
 export default function DashboardLayout({ children }) {
@@ -28,32 +15,39 @@ export default function DashboardLayout({ children }) {
 
   if (isPending) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center bg-[#faf8ff] text-purple-900 font-medium">
-        <HashLoader size={80} color="#7c3aed" />
-        <p className="mt-4 text-xs font-semibold text-purple-800 tracking-wider uppercase">Loading Portal...</p>
+      <div className="h-screen flex flex-col items-center justify-center bg-muted text-muted-foreground font-medium">
+        <HashLoader size={100} />
+        <p className="mt-4">Loading Dashboard...</p>
       </div>
     );
   }
 
   const role = session?.user?.role?.toLowerCase() || "student";
 
+  // role base sidebar
   const menuItems = {
     student: [
       { label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
       { label: "Interested Items", href: "/dashboard/my-requests", icon: Heart },
+      { label: "Alumni Network", href: "/dashboard/alumni-network", icon: GraduationCap },
+      { label: "Messages", href: "/dashboard/messages", icon: MessageCircle },
       { label: "Profile", href: "/dashboard/profile", icon: User },
     ],
     alumni: [
       { label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
-      { label: "Alumni Network", href: "/dashboard/alumni-network", icon: GraduationCap },
+      { label: "Network", href: "/dashboard/alumni-network", icon: Users },
+            { label: "Interest Received", href: "/dashboard/received-interests", icon: BookOpen },
+      { label: "Messages", href: "/dashboard/messages", icon: MessageCircle },
       { label: "Add Post", href: "/dashboard/add-post", icon: PlusCircleIcon },
       { label: "My Posts", href: "/dashboard/my-posts", icon: Home },
       { label: "Profile", href: "/dashboard/profile", icon: User },
     ],
     teacher: [
       { label: "Teacher Overview", href: "/dashboard/overview", icon: LayoutDashboard },
-      { label: "Supervised Students", href: "/dashboard/supervised-students", icon: GraduationCap },
       { label: "Interest Received", href: "/dashboard/received-interests", icon: BookOpen },
+      { label: "Supervised Students", href: "/dashboard/supervised-students", icon: GraduationCap },
+      { label: "Network", href: "/dashboard/alumni-network", icon: Users },
+      { label: "Messages", href: "/dashboard/messages", icon: MessageCircle },
       { label: "Add Post", href: "/dashboard/add-post", icon: PlusCircleIcon },
       { label: "My Posts", href: "/dashboard/my-posts", icon: Home },
       { label: "Profile", href: "/dashboard/profile", icon: User },
@@ -68,51 +62,40 @@ export default function DashboardLayout({ children }) {
   const currentLinks = menuItems[role] || menuItems.student;
 
   return (
-    <div className="flex h-screen bg-[#faf8ff] overflow-hidden font-sans text-slate-800">
-      
-      {/* Mobile Backdrop Overlay */}
+    <div className="flex h-screen bg-muted overflow-hidden font-sans text-foreground">
+      {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-purple-950/40 backdrop-blur-sm z-20 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-black/50 z-20 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Classy Dark Violet Sidebar */}
+      {/* Sidebar */}
       <aside
-        className={`fixed lg:static top-0 left-0 h-full w-64 bg-[#0f0a1e] text-purple-200/70 flex-shrink-0 z-30 transition-transform duration-300 ease-in-out border-r border-purple-900/30 shadow-2xl
+        className={`fixed lg:static top-0 left-0 h-full w-64 bg-[#0f1115] text-zinc-400 flex-shrink-0 z-30 transition-transform duration-300
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
       >
-        <div className="flex flex-col justify-between h-full p-5">
+        <div className="flex flex-col justify-between h-full p-6">
           <div>
-            {/* Header / Home Link */}
-            <div className="flex items-center justify-between mb-8 pb-4 border-b border-purple-900/40">
+            {/* Mobile close */}
+            <div className="flex items-center justify-between mb-8">
               <Link
                 href="/"
                 onClick={() => setSidebarOpen(false)}
-                className="flex items-center gap-2 text-xs text-purple-200/80 hover:text-white transition-colors font-medium bg-purple-900/30 px-3 py-2 rounded-xl border border-purple-500/20 shadow-inner"
+                className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors font-medium"
               >
-                <Home size={14} className="text-purple-400" />
-                <span>Back To Home</span>
+                <span>🏠</span> Back To Home
               </Link>
-
               <button
-                className="text-purple-300 hover:text-white lg:hidden"
+                className="text-zinc-400 hover:text-white lg:hidden"
                 onClick={() => setSidebarOpen(false)}
               >
                 <X size={20} />
               </button>
             </div>
 
-            {/* Role Indicator Badge */}
-            <div className="px-3 mb-4">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-purple-300/80">
-                <Sparkles size={11} className="text-purple-400" />
-                {role} Navigation
-              </span>
-            </div>
-
-            {/* Navigation Links */}
+            {/* Nav links */}
             <nav className="space-y-1.5">
               {currentLinks.map((item) => {
                 const Icon = item.icon;
@@ -122,64 +105,56 @@ export default function DashboardLayout({ children }) {
                     key={item.label}
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                       isActive
-                        ? "bg-gradient-to-r from-[#7c3aed] to-[#8b5cf6] text-white shadow-md shadow-purple-600/30"
-                        : "hover:bg-purple-900/30 hover:text-purple-100"
+                        ? "bg-[#2563eb] text-white shadow-lg shadow-blue-600/10"
+                        : "hover:bg-zinc-900 hover:text-white"
                     }`}
                   >
-                    <Icon size={17} className={isActive ? "text-white" : "text-purple-400/80"} />
-                    <span>{item.label}</span>
+                    <Icon size={18} />
+                    {item.label}
                   </Link>
                 );
               })}
             </nav>
           </div>
 
-          {/* User Profile & Sign Out Footer */}
-          <div className="border-t border-purple-900/40 pt-4 flex flex-col gap-3">
-            <div className="flex items-center gap-3 px-2 py-1.5 rounded-xl bg-purple-900/20 border border-purple-500/10">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-white text-xs font-bold shadow-md shrink-0">
-                {session?.user?.name?.charAt(0) || "U"}
+          {/* Footer */}
+          <div className="border-t border-zinc-800 pt-4 flex flex-col gap-3">
+            <div className="flex items-center gap-3 px-2">
+              <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-white text-xs font-bold capitalize">
+                {session?.user?.name?.charAt(0)}
               </div>
               <div className="truncate">
-                <p className="text-xs text-purple-100 font-semibold truncate">
-                  {session?.user?.name || "User"}
-                </p>
-                <p className="text-[10px] text-purple-300/60 capitalize font-medium">
-                  {role} Account
-                </p>
+                <p className="text-xs text-white font-medium truncate">{session?.user?.name}</p>
+                <p className="text-[10px] text-muted-foreground capitalize">{role} Account</p>
               </div>
             </div>
-
             <button
               onClick={() => authClient.signOut({ fetchOptions: { onSuccess: () => router.push("/") } })}
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-300/80 hover:bg-rose-950/30 hover:text-rose-200 transition-all text-left w-full border border-transparent hover:border-rose-900/40"
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-rose-400 hover:bg-rose-950/20 hover:text-rose-300 transition-all text-left w-full"
             >
-              <LogOut size={16} />
-              <span>Sign Out</span>
+              <LogOut size={18} />
+              Sign Out
             </button>
           </div>
         </div>
       </aside>
 
-      {/* Main Content Area */}
+      {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Mobile Topbar */}
-        <div className="lg:hidden flex items-center justify-between bg-[#0f0a1e] px-4 py-3 flex-shrink-0 border-b border-purple-900/30">
-          <button onClick={() => setSidebarOpen(true)} className="text-purple-200 hover:text-white p-1">
+        {/* Mobile topbar */}
+        <div className="lg:hidden flex items-center justify-between bg-[#0f1115] px-4 py-3 flex-shrink-0">
+          <button onClick={() => setSidebarOpen(true)} className="text-zinc-400 hover:text-white">
             <Menu size={22} />
           </button>
-          
-          <span className="text-purple-100 text-xs font-bold tracking-tight">Portal Dashboard</span>
-          
-          <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center text-white text-xs font-bold">
-            {session?.user?.name?.charAt(0) || "U"}
+          <span className="text-white text-sm font-semibold">Dashboard</span>
+          <div className="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center text-white text-xs font-bold capitalize">
+            {session?.user?.name?.charAt(0)}
           </div>
         </div>
 
-        {/* Dynamic Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-10">
           {children}
         </main>
       </div>
